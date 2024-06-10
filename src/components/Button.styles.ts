@@ -1,4 +1,4 @@
-import {styled, css} from "styled-components"
+import { styled, css } from "styled-components"
 
 export type ButtonVariant = "primary" | "secondary" | "danger" | "success"
 
@@ -13,13 +13,14 @@ const buttonVariants = {
   success: "green",
 }
 
-
 export const ButtonContainer = styled.button<ButtonPropsContainer>`
   width: 100px;
   height: 40px;
-  background-color: ${props => props.theme.primary};
-/* 
-  ${props => {
-    return css`background-color: ${buttonVariants[props.variant]}`
+  background-color: ${(props) => props.theme.primary};
+  /* 
+  ${(props) => {
+    return css`
+      background-color: ${buttonVariants[props.variant]};
+    `
   }} */
 `
