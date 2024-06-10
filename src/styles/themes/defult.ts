@@ -1,4 +1,15 @@
 export const defaultTheme = {
-  primary: "purple",
-  secondary: "orange",
+  white: "#fff",
+  "grey-200": "#e1e1e6",
+  "grey-300": "#c4c4cc",
+  "grey-400": "#8d8d99",
+  "grey-600": "#323238",
+  "grey-700": "#29292e",
+  "grey-800": "#202024",
+  "grey-900": "#121214",
+  "green-300": "#00B37E",
+  "green-500": "#00875f",
+  "red-500:": "#F75A68",
+  "red-700:": "#7a1921",
+  "yellow:": "#fba94c",
 }
