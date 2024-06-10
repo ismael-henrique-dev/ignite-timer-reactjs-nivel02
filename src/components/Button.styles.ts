@@ -13,11 +13,13 @@ const buttonVariants = {
   success: "green",
 }
 
+
 export const ButtonContainer = styled.button<ButtonPropsContainer>`
   width: 100px;
   height: 40px;
-
+  background-color: ${props => props.theme.primary};
+/* 
   ${props => {
     return css`background-color: ${buttonVariants[props.variant]}`
-  }}
+  }} */
 `
