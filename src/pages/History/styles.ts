@@ -59,3 +59,28 @@ export const HistoryList = styled.div`
     }
   }
 `
+
+const STATUS_COLORS = {
+  yellow: "yellow-500",
+  green: "green-500",
+  red: "red-500",
+} as const //as const quer dizer que essas propiedades estão no tema, que não são só strings
+
+interface StatusProps {
+  statusColor: keyof typeof STATUS_COLORS //ele tá pegando as chaves como o tipo do objeto javascript "yellow" | "green" | "red"
+}
+
+export const Status = styled.span<StatusProps>`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &::before {
+    content: "";
+    height: 0.5rem;
+    width: 0.5rem;
+    border-radius: 50%;
+    background-color: ${(props) =>
+      props.theme[STATUS_COLORS[props.statusColor]]};
+  }
+`
