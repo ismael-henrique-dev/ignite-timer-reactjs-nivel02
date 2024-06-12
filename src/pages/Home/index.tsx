@@ -1,5 +1,7 @@
 import { Play } from "phosphor-react"
 import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import * as zod from "zod"
 import {
   CountdownContainer,
   FormContainer,
@@ -11,13 +13,20 @@ import {
 } from "./styles"
 
 export function Home() {
-  const { register, handleSubmit, watch } = useForm()
+  const newCicleFormValidationSchema = zod.object({
+    task: zod.string().min(1, "Informe a tarefa."),
+    minutesAmount: zod.number().min(5).max(60),
+  })
+
+  const { register, handleSubmit, watch } = useForm({
+    resolver: zodResolver(newCicleFormValidationSchema),
+  })
 
   function handleCreateNewCicle(data: any) {
     console.log(data)
   }
 
-  const task = watch('task')
+  const task = watch("task")
   const isSubmitDisabled = !task
 
   return (
