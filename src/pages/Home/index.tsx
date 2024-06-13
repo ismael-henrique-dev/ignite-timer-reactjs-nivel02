@@ -12,17 +12,30 @@ import {
   TaskInput,
 } from "./styles"
 
+// interface NewCycleFormData {
+//   task: string
+//   minutesAmount: number
+// }
+
+const newCycleFormValidationSchema = zod.object({
+  task: zod.string().min(1, "Informe a tarefa."),
+  minutesAmount: zod.number().min(5).max(60),
+})
+
+// como se eu tivesse a interface que eu comentei, só que de forma automatica do typescript
+type NewCycleFormData = zod.infer<typeof newCycleFormValidationSchema>
+
 export function Home() {
-  const newCicleFormValidationSchema = zod.object({
-    task: zod.string().min(1, "Informe a tarefa."),
-    minutesAmount: zod.number().min(5).max(60),
+  const { register, handleSubmit, watch } = useForm<NewCycleFormData>({
+    resolver: zodResolver(newCycleFormValidationSchema),
+    defaultValues: {
+      //default velues são os valores inicias
+      task: "",
+      minutesAmount: 0,
+    },
   })
 
-  const { register, handleSubmit, watch } = useForm({
-    resolver: zodResolver(newCicleFormValidationSchema),
-  })
-
-  function handleCreateNewCicle(data: any) {
+  function handleCreateNewCicle(data: NewCycleFormData) {
     console.log(data)
   }
 
