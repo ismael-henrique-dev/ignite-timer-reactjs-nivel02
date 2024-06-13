@@ -1,4 +1,4 @@
-import { Play } from "phosphor-react"
+import { Circle, Play } from "phosphor-react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import * as zod from "zod"
@@ -11,6 +11,7 @@ import {
   StartCountdownButton,
   TaskInput,
 } from "./styles"
+import { useState } from "react"
 
 // interface NewCycleFormData {
 //   task: string
@@ -25,8 +26,17 @@ const newCycleFormValidationSchema = zod.object({
 // como se eu tivesse a interface que eu comentei, só que de forma automatica do typescript
 type NewCycleFormData = zod.infer<typeof newCycleFormValidationSchema>
 
+interface Cycle {
+  id: string
+  task: string
+  minuteAmount: number
+}
+
 export function Home() {
-  const { register, handleSubmit, watch } = useForm<NewCycleFormData>({
+  const [cycles, setCycles] = useState<Cycle[]>([])
+  const [activeCycleId, setActiveCycleId] = useState<string | null>(null)
+
+  const { register, handleSubmit, watch, reset } = useForm<NewCycleFormData>({
     resolver: zodResolver(newCycleFormValidationSchema),
     defaultValues: {
       //default velues são os valores inicias
@@ -36,8 +46,21 @@ export function Home() {
   })
 
   function handleCreateNewCicle(data: NewCycleFormData) {
-    console.log(data)
+    const newCicle: Cycle = {
+      id: String(new Date().getTime()),
+      task: data.task,
+      minuteAmount: data.minutesAmount,
+    }
+
+    setCycles((state) => [...state, newCicle])
+    setActiveCycleId(newCicle.id)
+
+    reset()
   }
+
+  const activeCycle = cycles.find((cycle) => cycle.id === activeCycleId)
+
+  console.log(activeCycle)
 
   const task = watch("task")
   const isSubmitDisabled = !task
