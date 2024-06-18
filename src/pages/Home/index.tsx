@@ -1,4 +1,4 @@
-import { Circle, Play } from "phosphor-react"
+import { Play } from "phosphor-react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import * as zod from "zod"
@@ -11,8 +11,8 @@ import {
   StartCountdownButton,
   TaskInput,
 } from "./styles"
-import { useState } from "react"
-
+import { useEffect, useState } from "react"
+import { differenceInSeconds } from "date-fns"
 // interface NewCycleFormData {
 //   task: string
 //   minutesAmount: number
@@ -30,6 +30,7 @@ interface Cycle {
   id: string
   task: string
   minuteAmount: number
+  startDate: Date
 }
 
 export function Home() {
@@ -46,11 +47,33 @@ export function Home() {
     },
   })
 
+  const activeCycle = cycles.find((cycle) => cycle.id === activeCycleId)
+
+  useEffect(() => {
+    let interval: number
+
+    if (activeCycle) {
+      interval = setInterval(() => {
+        setAmountSecondsPassed(
+          differenceInSeconds(new Date(), activeCycle.startDate)
+        )
+      }, 1000)
+    }
+
+    // Essa função serve para limpar o que eu avia executado no useEffect antes
+    return () => {
+      clearInterval(interval)
+    }
+  }, [activeCycle])
+
+  
+
   function handleCreateNewCicle(data: NewCycleFormData) {
     const newCicle: Cycle = {
       id: String(new Date().getTime()),
       task: data.task,
       minuteAmount: data.minutesAmount,
+      startDate: new Date(),
     }
 
     setCycles((state) => [...state, newCicle])
@@ -58,8 +81,6 @@ export function Home() {
 
     reset()
   }
-
-  const activeCycle = cycles.find((cycle) => cycle.id === activeCycleId)
 
   console.log(activeCycle)
 
@@ -73,6 +94,12 @@ export function Home() {
 
   const minutes = String(minutesAmount).padStart(2, "0")
   const seconds = String(secondsAmount).padStart(2, "0")
+
+  useEffect(() => {
+    if (activeCycle) {
+      document.title = `${minutes}:${seconds}`
+    }
+  }, [minutes, seconds, activeCycle])
 
   const task = watch("task")
   const isSubmitDisabled = !task
