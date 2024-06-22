@@ -1,6 +1,10 @@
+import { useContext } from "react"
 import { HistoryContainer, HistoryList, Status } from "./styles"
+import { CyclesContext } from "../../contexts/CycleContext"
 
 export function History() {
+  const { cycles } = useContext(CyclesContext)
+
   return (
     <HistoryContainer>
       <h1>Meu histórico</h1>
@@ -19,7 +23,9 @@ export function History() {
               <td>Tarefa</td>
               <td>20 min</td>
               <td>Há 2 meses</td>
-              <td><Status statusColor="green">Concluído</Status></td>
+              <td>
+                <Status statusColor="green">Concluído</Status>
+              </td>
             </tr>
           </tbody>
         </table>
