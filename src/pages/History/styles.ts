@@ -61,9 +61,9 @@ export const HistoryList = styled.div`
 `
 
 const STATUS_COLORS = {
-  yellow: "yellow-500",
+  yellow: "yellow:",
   green: "green-500",
-  red: "red-500",
+  red: "red-500:",
 } as const //as const quer dizer que essas propiedades estão no tema, que não são só strings
 
 interface StatusProps {
