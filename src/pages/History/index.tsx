@@ -25,7 +25,7 @@ export function History() {
               return (
                 <tr key={cycle.id}>
                   <td>{cycle.task}</td>
-                  <td>{cycle.minuteAmount}</td>
+                  <td>{cycle.minuteAmount} min</td>
                   <td>{formatDistanceToNow(cycle.startDate, {
                     addSuffix: true,
                     locale: ptBR

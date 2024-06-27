@@ -1,14 +1,9 @@
-import { Cycle } from "../contexts/CycleContext"
+import { Cycle } from "../../contexts/CycleContext"
+import { ActionTypes } from "./actions"
 
 interface CyclesState {
   cycles: Cycle[]
   activeCycleId: string | null
-}
-
-export enum ActionTypes {
-  ADD_NEW_CYCLE = "ADD_NEW_CYCLE",
-  INTERRUPT_CURRENT_CYCLE = "INTERRUPT_CURRENT_CYCLE",
-  MARK_CURRENT_CYCLE_AS_FINISHED = "MARK_CURRENT_CYCLE_AS_FINISHED",
 }
 
 export function cyclesReducer(state: CyclesState, action: any) {
@@ -47,3 +42,5 @@ export function cyclesReducer(state: CyclesState, action: any) {
       return state
   }
 }
+export { ActionTypes }
+
